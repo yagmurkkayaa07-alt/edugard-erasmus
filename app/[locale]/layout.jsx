@@ -1,0 +1,1 @@
+import '../globals.css';import {notFound} from 'next/navigation';import {languages} from '../../lib/content';export function generateStaticParams(){return Object.keys(languages).map(locale=>({locale}))}export default async function Layout({children,params}){const {locale}=await params;if(!languages[locale])notFound();return <html lang={locale}><body>{children}</body></html>}
