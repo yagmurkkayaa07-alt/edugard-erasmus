@@ -1,1 +1,3 @@
+import {seo} from '../../../../lib/seo';
 import {notFound,redirect} from 'next/navigation';import CommunityPage from '../../[section]/community-page';import {communityCopy,communitySlugs} from '../../../../lib/community';export function generateStaticParams(){return communitySlugs.map(category=>({category}))}export default async function CommunityCategory({params}){const {locale,category}=await params;if(!communityCopy[locale]||!communitySlugs.includes(category))notFound();if(category==='account')redirect('/'+locale+'/account');return <CommunityPage locale={locale} category={category}/>}
+export async function generateMetadata({params}){const {locale,category}=await params;return seo(locale,'/community/'+category)}
