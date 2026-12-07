@@ -1,1 +1,3 @@
+import {seo} from '../../../../lib/seo';
 import {notFound} from 'next/navigation';import ResourcesPage from '../../[section]/resources-page';import {resourceCopy,resourceSlugs} from '../../../../lib/resources';export function generateStaticParams(){return resourceSlugs.map(category=>({category}))}export default async function ResourceCategory({params}){const {locale,category}=await params;if(!resourceCopy[locale]||!resourceSlugs.includes(category))notFound();return <ResourcesPage locale={locale} category={category}/>}
+export async function generateMetadata({params}){const {locale,category}=await params;return seo(locale,'/resources/'+category)}
