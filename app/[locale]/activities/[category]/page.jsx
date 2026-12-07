@@ -1,1 +1,3 @@
+import {seo} from '../../../../lib/seo';
 import {notFound} from 'next/navigation';import ActivitiesPage from '../../[section]/activities-page';import {activityCopy,activitySlugs} from '../../../../lib/activities';export function generateStaticParams(){return activitySlugs.map(category=>({category}))}export default async function ActivityCategory({params}){const {locale,category}=await params;if(!activityCopy[locale]||!activitySlugs.includes(category))notFound();return <ActivitiesPage locale={locale} category={category}/>}
+export async function generateMetadata({params}){const {locale,category}=await params;return seo(locale,'/activities/'+category)}
